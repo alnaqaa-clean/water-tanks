@@ -10,32 +10,57 @@
   <link rel="preconnect" href="https://wa.me">
 
   <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18436564167"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18600619811"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-
-    gtag('config', 'AW-18436564167');
+    gtag('config', 'AW-18600619811');
   </script>
-
 
   <!-- Event snippet for Whats Naqaa conversion page -->
   <script>
   function gtag_report_conversion(url) {
-    var callback = function () {
-      if (typeof(url) != 'undefined') {
-        window.location = url;
+    var debug = new URLSearchParams(window.location.search).get('naqaa_debug') === '1';
+    var label = 'AW-18600619811/KliSCKnAl8wdEKPeu6VF';
+    var finished = false;
+    var timer;
+    function status(message) {
+      if (!debug) return;
+      console.info('[Naqaa Whats]', label, message);
+      var el = document.getElementById('naqaa-whats-debug');
+      if (!el) {
+        el = document.createElement('pre');
+        el.id = 'naqaa-whats-debug';
+        el.style.cssText = 'position:fixed;top:76px;left:10px;right:10px;z-index:2147483646;background:#fff;color:#173a4b;border:2px solid #075178;padding:12px;border-radius:8px;white-space:pre-wrap;direction:ltr;font:12px monospace;pointer-events:none';
+        document.body.appendChild(el);
       }
-    };
-    gtag('event', 'conversion', {
-        'send_to': 'AW-18436564167/pKfWCKzfo4YdEMfJntdE',
-        'event_callback': callback
-    });
+      el.textContent = 'Whats Naqaa\n' + label + '\n' + message;
+    }
+    function finish(message) {
+      if (finished) return;
+      finished = true;
+      clearTimeout(timer);
+      status(message);
+      if (!debug && typeof url !== 'undefined') window.location.href = url;
+    }
+    timer = setTimeout(function () {
+      finish('Callback not observed within 2500 ms. Check Tag Assistant / Network.');
+    }, 2500);
+    try {
+      status('Whats clicked; conversion requested.');
+      gtag('event', 'conversion', {
+        'send_to': label,
+        'event_callback': function () {
+          finish('Google callback executed. Verify the conversion hit in Tag Assistant.');
+        }
+      });
+    } catch (err) {
+      finish('gtag error: ' + String(err));
+    }
     return false;
   }
   </script>
-
 
   <!-- Event snippet for Call Naqaa conversion page -->
   <script>
@@ -46,7 +71,7 @@
       }
     };
     gtag('event', 'conversion', {
-        'send_to': 'AW-18436564167/4z3PCMiSooYdEMfJntdE',
+        'send_to': 'AW-18600619811/2QzaCK6_l8wdEKPeu6VF',
         'event_callback': callback
     });
     return false;
